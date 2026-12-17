@@ -1,0 +1,5 @@
+interface:
+  display_name: "壁画语义与单体抠图"
+  short_description: "识别残损壁画的主体与配件，逐件精修轮廓并保留原画色彩"
+  brand_color: "#17594D"
+  default_prompt: "使用 $mural-semantic-linework 逐件抠出壁画中的主体，先展示编号、配件归属和遮挡关系，确认后导出透明 PNG 和蒙版。"

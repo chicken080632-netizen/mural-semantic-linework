@@ -1,0 +1,22 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+# Local artwork, plans and approvals
+/output/
+/work/
+/private/
+*.zip
+pilot.json
+authorization.json
+test-authorization.json
+state.json
+job.json
+*.psd
+*.psb
+*.tif
+*.tiff

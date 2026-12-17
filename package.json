@@ -1,0 +1,11 @@
+{
+  "name": "mural-semantic-linework",
+  "version": "4.0.0-rc.2",
+  "private": true,
+  "description": "壁画语义结构、逐件轮廓精修与透明 PNG 导出",
+  "engines": { "node": ">=22.12" },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.5"
+  }
+}
