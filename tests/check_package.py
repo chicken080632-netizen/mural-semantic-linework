@@ -13,6 +13,8 @@ package.json package-lock.json requirements.txt
 references/contours.md references/contour-fill.md references/instances.md
 references/semantic-pilot.md references/semantic-raw.md references/state-and-review.md
 references/workflow.md references/workspace.md
+scripts/strokes.cjs scripts/stroke_fit.cjs references/strokes.md tests/replay_strokes.cjs
+scripts/alpha_guide.cjs scripts/auto_edges.cjs scripts/detail_edges.cjs references/alpha-guide.md tests/replay_auto.cjs
 scripts/contours.cjs scripts/contours.py scripts/semantic_pilot.cjs
 scripts/coverage_field.py scripts/instances.py scripts/ownership.py
 tests/check_package.py tests/replay.py
@@ -67,6 +69,10 @@ def main():
     check("$" + pkg["name"] in (ROOT / "agents/openai.yaml").read_text(encoding="utf8"),
           "Wrong interface prompt")
     run("node", "-e", "require('sharp');require('@napi-rs/canvas')")
+    run("node", "scripts/strokes.cjs", "--help")
+    run("node", "tests/replay_strokes.cjs", "--help")
+    run("node", "scripts/alpha_guide.cjs", "--help")
+    run("node", "tests/replay_auto.cjs", "--help")
     run("node", "scripts/semantic_pilot.cjs", "--help")
     for script in ("scripts/instances.py", "scripts/ownership.py", "scripts/contours.py",
                    "tests/replay.py"):

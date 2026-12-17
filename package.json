@@ -1,6 +1,6 @@
 {
   "name": "mural-semantic-linework",
-  "version": "4.0.0-rc.2",
+  "version": "4.1.0-rc.4",
   "private": true,
   "description": "壁画语义结构、逐件轮廓精修与透明 PNG 导出",
   "engines": { "node": ">=22.12" },

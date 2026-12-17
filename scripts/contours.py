@@ -1,5 +1,6 @@
 """Prepare a reviewable ID draft, or supply the same coverage to instances.export."""
 import argparse
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -61,9 +62,21 @@ def native_masks(crop, shape):
     return alpha, high
 
 
-def production_plan(path):
+def production_plan(path, source=None):
     plan = json.loads(path.read_text(encoding="utf-8-sig"))
     require(plan.get("mode") == "cutout", "Use a separate cutout plan, not a trial")
+    if "strokeOrigin" in plan or any("strokeReport" in r for r in plan.get("regions", [])):
+        require(source is not None, "Provide original mural for stroke analysis")
+        with source.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        require(plan.get("strokeOrigin", {}).get("source_sha256") == digest,
+                "Original mural differs from the traced strokes")
+    if "guideOrigin" in plan or any("alphaGuide" in r for r in plan.get("regions", [])):
+        require(source is not None, "Provide original mural for guided contours")
+        with source.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        require(plan.get("guideOrigin", {}).get("source_sha256") == digest,
+                "Original mural differs from the contour reference")
     return plan
 
 
@@ -74,7 +87,7 @@ def main():
     cli.add_argument("draft", type=Path)
     args = cli.parse_args()
     with Image.open(args.source) as source:
-        owners, _ = render_plan(production_plan(args.plan), source.size)
+        owners, _ = render_plan(production_plan(args.plan, args.source), source.size)
     with args.draft.open("xb") as f:
         Image.fromarray(owners).save(f, format="PNG")
     print("ID draft only. Review against independent support before audit.")

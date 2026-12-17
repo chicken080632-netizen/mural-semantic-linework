@@ -66,7 +66,7 @@ def inspect(job):
     if "contours" in cfg:
         require((w, h) == (lw, lh), "V4 requires native owners and independent support")
         paths["contours"] = (base / cfg["contours"]).resolve()
-        plan = production_plan(paths["contours"])
+        plan = production_plan(paths["contours"], paths["source"])
         require(cfg.get("samples", 6) == plan["samples"], "Sample count mismatch")
         cfg["samples"] = plan["samples"]
         paths["engine"] = Path(__file__).with_name("contours.cjs")
@@ -207,7 +207,7 @@ def export(job, auth, out):
     samples = cfg.get("samples", 4)
     crops = None
     if "contours" in paths:
-        owners, crops = render_plan(production_plan(paths["contours"]), report["size"])
+        owners, crops = render_plan(production_plan(paths["contours"], paths["source"]), report["size"])
         require(np.array_equal(owners, lab), "Reviewed ownership differs from V4. Review the draft again")
         report["method"] = "semantic-contours-v4"
     else:
@@ -260,7 +260,7 @@ def main():
     if args.action == "audit":
         cfg, lab, paths, report = inspect(args.job)
         if "contours" in paths:
-            owners, _ = render_plan(production_plan(paths["contours"]), report["size"])
+            owners, _ = render_plan(production_plan(paths["contours"], paths["source"]), report["size"])
             require(np.array_equal(owners, lab), "V4 coverage differs from reviewed owners")
             report["method"] = "semantic-contours-v4"
         if args.board:

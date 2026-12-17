@@ -59,6 +59,10 @@ async function main() {
     state = read(local(spec.state)),
     source = local(spec.source),
     sem = local(spec.semantic);
+  if (spec.strokeOrigin || spec.regions.some((r) => r.strokeReport))
+    check(spec.strokeOrigin?.source_sha256 === spec.source_sha256, 'Stroke source mismatch');
+  if (spec.guideOrigin || spec.regions.some((r) => r.alphaGuide))
+    check(spec.guideOrigin?.source_sha256 === spec.source_sha256, 'Original mural mismatch');
   const s = spec.samples;
   check(
     spec.mode === 'test-only' && spec.test_request?.trim() && [4, 6, 8].includes(s),
